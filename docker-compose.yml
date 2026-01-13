@@ -1,0 +1,14 @@
+services:
+  honeypot-web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./logs/nginx:/var/log/nginx # Logs werden auf den Host geschrieben
+
+  sentinel-interceptor:
+    build: .
+    volumes:
+      - ./logs/nginx:/app/external-logs:ro # C# App liest die Logs mit
+    depends_on:
+      - honeypot-web
